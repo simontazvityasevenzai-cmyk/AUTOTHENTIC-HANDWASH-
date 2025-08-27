@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autothentic Detailing and Handwash</title>
+    <meta name="description" content="Autothentic Detailing and Handwash — Professional car wash and detailing services. Book your appointment online.">
+    <style>
+        :root {
+            --color-bg: #f4f4f4;
+            --color-surface: #ffffff;
+            --color-text: #222222;
+            --color-muted: #6b7280;
+            --color-primary: #333333;
+            --color-primary-hover: #555555;
+            --radius: 8px;
+            --shadow: 0 2px 6px rgba(0,0,0,0.08);
+            --maxw: 960px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.5;
+        }
+
+        header {
+            background: var(--color-primary);
+            color: #fff;
+            padding: 18px 0;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.75rem;
+        }
+
+        main {
+            padding: 24px 16px 48px;
+            max-width: var(--maxw);
+            margin: 0 auto;
+        }
+
+        .section {
+            margin: 24px 0 32px;
+        }
+
+        .surface {
+            background: var(--color-surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .services {
+            padding: 20px;
+        }
+
+        .services h2 { margin: 0 0 12px; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .service {
+            background: #fff;
+            padding: 16px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .service h3 {
+            margin: 0 0 6px;
+            font-size: 1.1rem;
+        }
+
+        .service p {
+            margin: 0;
+            color: var(--color-muted);
+        }
+
+        form.booking-form {
+            padding: 20px;
+        }
+
+        .field {
+            margin: 10px 0 14px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"], input[type="email"], input[type="date"], input[type="time"], input[type="tel"], select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        textarea { min-height: 90px; resize: vertical; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .form-row.two { grid-template-columns: 1fr 1fr; }
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        button[type="submit"] {
+            background: var(--color-primary);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        button[type="submit"]:hover { background: var(--color-primary-hover); }
+        button[disabled] { opacity: 0.7; cursor: not-allowed; }
+
+        .note {
+            color: var(--color-muted);
+            font-size: 0.95rem;
+        }
+
+        .alert {
+            padding: 12px 14px;
+            border-radius: 6px;
+            background: #ecfdf5;
+            border: 1px solid #10b981;
+            color: #065f46;
+            display: none;
+            margin-top: 12px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: var(--color-muted);
+            font-size: 0.95rem;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dateInput = document.getElementById('date');
+            var form = document.getElementById('booking-form');
+            var submitButton = document.getElementById('submit-button');
+            var successBox = document.getElementById('success-message');
+
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+            var isoToday = new Date(today.getTime() - (today.getTimezoneOffset() * 60000)).toISOString().slice(0, 10);
+            if (dateInput) dateInput.setAttribute('min', isoToday);
+
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    if (submitButton) submitButton.disabled = true;
+
+                    // Simulate async submission
+                    window.setTimeout(function () {
+                        var name = document.getElementById('name').value;
+                        var email = document.getElementById('email').value;
+                        var phone = document.getElementById('phone').value;
+                        var service = document.getElementById('service').value;
+                        var dateVal = dateInput.value;
+                        var timeVal = document.getElementById('time').value;
+
+                        var summary = 'Thanks, ' + name + '! Your "' + service + '" on ' + dateVal + ' at ' + timeVal + ' is requested. We\'ll confirm via ' + (phone ? ('phone ' + phone) : ('email ' + email)) + '.';
+                        successBox.textContent = summary;
+                        successBox.style.display = 'block';
+                        successBox.setAttribute('tabindex', '-1');
+                        successBox.focus();
+
+                        form.reset();
+                        // Restore min after reset
+                        dateInput.setAttribute('min', isoToday);
+                        if (submitButton) submitButton.disabled = false;
+                    }, 600);
+                });
+            }
+        });
+    </script>
+    <!--
+        Note: This page uses client-side confirmation only. To enable real bookings,
+        connect the form's submit to a backend endpoint using fetch().
+    -->
+</head>
+<body>
+
+<header>
+    <h1>Autothentic Detailing and Handwash</h1>
+    <div class="note" style="margin-top:6px;">Premium detailing and hand wash — book in minutes</div>
+    
+</header>
+
+<main>
+    <section class="section surface services" aria-labelledby="services-heading">
+        <h2 id="services-heading">Our Services</h2>
+        <div class="services-grid">
+            <div class="service">
+                <h3>Basic Wash</h3>
+                <p>Price: $20</p>
+            </div>
+            <div class="service">
+                <h3>Full Detail</h3>
+                <p>Price: $100</p>
+            </div>
+            <div class="service">
+                <h3>Interior Cleaning</h3>
+                <p>Price: $50</p>
+            </div>
+            <div class="service">
+                <h3>Exterior Wax</h3>
+                <p>Price: $40</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section surface" aria-labelledby="booking-heading">
+        <form id="booking-form" class="booking-form" action="#" method="post" novalidate>
+            <h2 id="booking-heading" style="margin-top:0;">Book an Appointment</h2>
+
+            <div class="form-row two">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+            </div>
+
+            <div class="form-row two">
+                <div class="field">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(555) 555-5555" autocomplete="tel" pattern="^[0-9\-\+\(\)\s]{7,}$">
+                </div>
+                <div class="field">
+                    <label for="service">Service</label>
+                    <select id="service" name="service" required>
+                        <option value="" disabled selected>Select a service</option>
+                        <option>Basic Wash — $20</option>
+                        <option>Full Detail — $100</option>
+                        <option>Interior Cleaning — $50</option>
+                        <option>Exterior Wax — $40</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row two">
+                <div class="field">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="field">
+                    <label for="time">Time</label>
+                    <input type="time" id="time" name="time" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="notes">Notes (optional)</label>
+                <textarea id="notes" name="notes" placeholder="Vehicle make/model, special requests, etc."></textarea>
+            </div>
+
+            <div class="field" style="display:flex; gap:8px; align-items:flex-start;">
+                <input type="checkbox" id="consent" name="consent" required style="margin-top:4px;">
+                <label for="consent" style="font-weight:400;">
+                    I agree to be contacted about my appointment request.
+                </label>
+            </div>
+
+            <div class="actions">
+                <button id="submit-button" type="submit">Book Appointment</button>
+                <span class="note">No payment required to request a time.</span>
+            </div>
+
+            <div id="success-message" class="alert" role="status" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <div class="footer">
+        © <span id="year"></span> Autothentic Detailing and Handwash
+    </div>
+</main>
+
+<script>
+    // Update copyright year
+    (function () {
+        var y = document.getElementById('year');
+        if (y) y.textContent = new Date().getFullYear();
+    })();
+</script>
+
+</body>
+</html>
+
